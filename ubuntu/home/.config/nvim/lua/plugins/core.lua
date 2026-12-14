@@ -29,6 +29,48 @@ return {
 		"neovim/nvim-lspconfig",
 	},
 	{
+		"numToStr/FTerm.nvim",
+		keys = {
+			{
+				"<A-i>",
+				function()
+					require("FTerm").toggle()
+				end,
+				mode = { "n", "t" },
+				desc = "Toggle FTerm",
+			},
+		},
+		config = function()
+			require("FTerm").setup({
+				border = "rounded",
+				dimensions = {
+					height = 0.9,
+					width = 0.9,
+				},
+				blend = 10,
+			})
+		end,
+	},
+	{
+		"nvim-lualine/lualine.nvim",
+		config = function()
+			require("lualine").setup({
+				sections = {
+					lualine_x = {
+						{
+							require("lazy.status").updates,
+							cond = require("lazy.status").has_updates,
+							color = { fg = "#ff9e64" }, -- Optional: highlights the icon in orange
+						},
+						"encoding",
+						"fileformat",
+						"filetype",
+					},
+				},
+			})
+		end,
+	},
+	{
 		"luukvbaal/statuscol.nvim",
 		config = function()
 			local function lnum_both(args)
