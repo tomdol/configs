@@ -1,4 +1,5 @@
-alias ll='ls -alh'
+alias ll='eza -l --header --icons=always --time-style=long-iso'
+# alias ll='ls -alh'
 alias l='ls -lh'
 
 alias ..='cd ..'
